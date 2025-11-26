@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Stoic OS</title>
+  <link href='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.19/main.min.css' rel='stylesheet' />
+  <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+  <div id="nav">
+    <button data-view="dashboard">Dashboard</button>
+    <button data-view="forge">The Forge</button>
+    <button data-view="review">Review Console</button>
+    <button data-view="settings">Settings</button>
+  </div>
+  <div id="app">
+    <div id="dashboard">
+      <h1>Dashboard</h1>
+      <div id="calendar"></div>
+      <button id="new-log-btn">New Log</button>
+      <button>Open Template Manager</button>
+    </div>
+    <div id="forge" style="display:none;">
+      <h1>The Forge</h1>
+      <div>
+        <label for="log-date">Date:</label>
+        <input type="date" id="log-date">
+      </div>
+      <div>
+        <label for="mood-slider">Mood (1-10): <span id="mood-value">5</span></label>
+        <input type="range" id="mood-slider" min="1" max="10" value="5">
+      </div>
+      <select id="template-dropdown">
+        <option>Insert Template</option>
+      </select>
+      <textarea id="editor" rows="15"></textarea>
+      <button id="save-btn">Save Entry</button>
+    </div>
+    <div id="review" style="display:none;">
+      <h1>The Review Console</h1>
+      <button>Weekly Compiler</button>
+      <div id="review-content"></div>
+    </div>
+    <div id="settings" style="display:none;">
+      <h1>Settings</h1>
+    </div>
+  </div>
+  <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.19/main.min.js'></script>
+  <script src="https://cdn.jsdelivr.net/npm/gray-matter-browser@4.0.3/dist/gray-matter.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/lib/marked.umd.js"></script>
+  <script src="renderer.js"></script>
+</body>
+</html>
